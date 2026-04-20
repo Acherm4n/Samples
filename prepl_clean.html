@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>prepl.app – Prepare smarter. Sell better.</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --blue:#1a56db;
+  --blue-hover:#1447c0;
+  --blue-light:#eef4ff;
+  --blue-mid:#c7d9ff;
+  --text:#0c0f1a;
+  --text-2:#3d4352;
+  --text-3:#8691a6;
+  --border:#e8ebf0;
+  --border-2:#d0d5de;
+  --surface:#f5f7fa;
+  --surface-2:#eef0f4;
+  --white:#ffffff;
+  --r:10px;--rl:16px;--rxl:22px;
+}
+html{scroll-behavior:smooth;}
+body{font-family:'Sora',sans-serif;background:#fff;color:var(--text);font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;}
+
+/* ── NAV ── */
+nav{
+  background:rgba(255,255,255,0.95);backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--border);
+  padding:0 64px;height:62px;
+  display:flex;align-items:center;justify-content:space-between;
+  position:sticky;top:0;z-index:200;
+}
+.logo{display:flex;align-items:center;gap:9px;text-decoration:none;}
+.logo-mark{
+  width:30px;height:30px;background:var(--blue);border-radius:8px;
+  display:flex;align-items:center;justify-content:center;
+}
+.logo-text{font-size:15px;font-weight:700;color:var(--text);letter-spacing:-.4px;}
+.logo-text span{color:var(--blue);}
+.nav-links{display:flex;gap:32px;list-style:none;}
+.nav-links a{font-size:13px;font-weight:500;color:var(--text-3);text-decoration:none;transition:color .15s;}
+.nav-links a:hover{color:var(--text);}
+.nav-right{display:flex;align-items:center;gap:8px;}
+.lang-sw{display:flex;background:var(--surface);border-radius:100px;padding:3px;gap:2px;}
+.lb{padding:4px 12px;border-radius:100px;font-size:11px;font-weight:600;letter-spacing:.3px;color:var(--text-3);cursor:pointer;border:none;background:none;font-family:'Sora',sans-serif;transition:all .15s;}
+.lb.on{background:#fff;color:var(--text);box-shadow:0 1px 4px rgba(0,0,0,.09);}
+.btn-ghost{font-size:13px;font-weight:500;color:var(--text-2);padding:8px 16px;border:none;background:none;cursor:pointer;font-family:'Sora',sans-serif;text-decoration:none;}
+.btn-nav{font-size:13px;font-weight:600;color:#fff;padding:9px 20px;border-radius:var(--r);border:none;background:var(--blue);cursor:pointer;font-family:'Sora',sans-serif;text-decoration:none;transition:background .15s;}
+.btn-nav:hover{background:var(--blue-hover);}
+
+/* ── HERO ── */
+.hero{
+  padding:96px 64px 80px;max-width:1240px;margin:0 auto;
+  display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;
+}
+.hero-pill{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--blue-light);border:1px solid var(--blue-mid);
+  color:var(--blue);font-size:12px;font-weight:600;letter-spacing:.2px;
+  padding:6px 14px;border-radius:100px;margin-bottom:24px;
+}
+.hero h1{
+  font-size:52px;font-weight:800;line-height:1.06;letter-spacing:-2px;
+  color:var(--text);margin-bottom:22px;
+}
+.hero h1 .hl{
+  color:var(--blue);
+  background:linear-gradient(120deg,var(--blue-light) 0%,var(--blue-light) 100%);
+  background-repeat:no-repeat;background-size:100% 30%;background-position:0 88%;
+}
+.hero-sub{font-size:16px;color:var(--text-3);line-height:1.75;max-width:440px;margin-bottom:34px;font-weight:400;}
+.hero-cta{display:flex;align-items:center;gap:12px;margin-bottom:32px;flex-wrap:wrap;}
+.btn-primary{
+  font-size:14px;font-weight:600;color:#fff;padding:13px 26px;
+  border-radius:100px;border:none;background:var(--blue);
+  cursor:pointer;font-family:'Sora',sans-serif;text-decoration:none;
+  display:inline-flex;align-items:center;gap:8px;
+  transition:background .15s,box-shadow .15s;
+  box-shadow:0 2px 12px rgba(26,86,219,.28);
+}
+.btn-primary:hover{background:var(--blue-hover);box-shadow:0 4px 20px rgba(26,86,219,.38);}
+.btn-secondary{
+  font-size:14px;font-weight:500;color:var(--text-2);padding:12px 22px;
+  border-radius:100px;border:1px solid var(--border-2);background:#fff;
+  cursor:pointer;font-family:'Sora',sans-serif;text-decoration:none;
+  display:inline-flex;align-items:center;gap:8px;transition:border-color .15s,background .15s;
+}
+.btn-secondary:hover{background:var(--surface);border-color:var(--blue-mid);}
+.trust-row{display:flex;align-items:center;gap:20px;flex-wrap:wrap;}
+.trust-item{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--text-3);}
+.trust-sep{width:3px;height:3px;border-radius:50%;background:var(--border-2);}
+.stars{display:flex;gap:2px;}
+.star-ic{width:12px;height:12px;fill:#f59e0b;}
+.avatars{display:flex;}
+.av{
+  width:28px;height:28px;border-radius:50%;border:2.5px solid #fff;
+  display:flex;align-items:center;justify-content:center;
+  font-size:9px;font-weight:700;color:#fff;margin-left:-8px;
+  font-family:'Sora',sans-serif;
+}
+.av:first-child{margin-left:0;}
+
+/* ── BRIEF CARD ── */
+.brief-outer{position:relative;}
+.brief-card{
+  background:#fff;border:1px solid var(--border);border-radius:var(--rxl);
+  padding:28px;
+  box-shadow:0 20px 60px rgba(12,15,26,.08),0 4px 16px rgba(12,15,26,.04);
+}
+.bc-head{
+  display:flex;align-items:center;gap:12px;
+  padding-bottom:18px;border-bottom:1px solid var(--border);margin-bottom:18px;
+}
+.bc-icon-wrap{
+  width:38px;height:38px;background:var(--blue-light);border-radius:10px;
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.bc-title{font-size:13px;font-weight:700;color:var(--text);}
+.bc-sub{font-size:11px;color:var(--text-3);margin-top:2px;}
+.bc-dots{display:flex;gap:5px;margin-left:auto;}
+.d{width:7px;height:7px;border-radius:50%;background:var(--border-2);}
+.d.a{background:var(--blue);}
+.bc-3col{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-bottom:16px;}
+.bcc h5{font-size:9px;font-weight:700;letter-spacing:.7px;text-transform:uppercase;color:var(--text-3);margin-bottom:6px;}
+.bcc p{font-size:11px;color:var(--text-2);line-height:1.55;}
+.badge{
+  display:inline-block;padding:2px 8px;border-radius:100px;
+  font-size:9px;font-weight:700;letter-spacing:.3px;margin-bottom:5px;
+}
+.badge-blue{background:var(--blue-light);color:var(--blue);}
+.badge-green{background:#d1fae5;color:#059669;}
+.bc-div{border:none;border-top:1px solid var(--border);margin:14px 0;}
+.bc-2col{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.bcs h5{font-size:9px;font-weight:700;letter-spacing:.7px;text-transform:uppercase;color:var(--text-3);margin-bottom:10px;}
+.chk{display:flex;align-items:flex-start;gap:8px;margin-bottom:7px;}
+.chk-dot{
+  width:16px;height:16px;border-radius:50%;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;margin-top:1px;
+}
+.chk-dot.b{background:var(--blue);}
+.chk-dot.g{background:#059669;}
+.chk span{font-size:11px;color:var(--text-2);line-height:1.5;}
+
+/* ── AUDIENCE ── */
+.aud{
+  background:var(--surface);border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);padding:24px 64px;text-align:center;
+}
+.aud-label{font-size:10px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:var(--text-3);margin-bottom:18px;}
+.aud-tabs{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;}
+.at{
+  display:flex;align-items:center;gap:8px;padding:9px 18px;
+  border-radius:100px;background:#fff;border:1px solid var(--border);
+  font-size:12px;font-weight:500;color:var(--text-2);cursor:pointer;transition:all .15s;
+}
+.at:hover,.at.on{background:var(--blue-light);border-color:var(--blue-mid);color:var(--blue);}
+.at svg{flex-shrink:0;}
+
+/* ── SECTION SHARED ── */
+.section-wrap{padding:96px 64px;max-width:1240px;margin:0 auto;}
+.eyebrow{font-size:10px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:var(--blue);margin-bottom:14px;}
+.sec-h2{font-size:40px;font-weight:800;letter-spacing:-1.2px;line-height:1.1;color:var(--text);margin-bottom:14px;}
+.sec-sub{font-size:16px;color:var(--text-3);line-height:1.7;max-width:500px;font-weight:400;}
+.center{text-align:center;}
+.center .sec-sub{margin:0 auto;}
+
+/* ── PROBLEM ── */
+.prob-grid{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center;}
+.prob-bullets{display:flex;flex-direction:column;gap:14px;margin-top:32px;}
+.pb{display:flex;align-items:center;gap:12px;font-size:15px;font-weight:500;color:var(--text-2);}
+.pb-dot{
+  width:24px;height:24px;border-radius:50%;background:var(--blue);flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+}
+.pains{display:flex;flex-direction:column;gap:10px;}
+.pain{
+  background:#fff;border:1px solid var(--border);border-radius:var(--rl);
+  padding:16px 20px;display:flex;align-items:center;gap:14px;
+  transition:box-shadow .2s;
+}
+.pain:hover{box-shadow:0 4px 20px rgba(12,15,26,.06);}
+.pain-ic{
+  width:40px;height:40px;border-radius:var(--r);background:var(--surface);
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.pain-tx{font-size:13px;font-weight:600;color:var(--text-2);}
+.solution{
+  background:var(--blue);border-radius:var(--rl);padding:22px 26px;
+  margin-top:10px;display:flex;align-items:flex-start;gap:14px;
+}
+.solution-ic{
+  width:36px;height:36px;background:rgba(255,255,255,.15);border-radius:8px;
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;
+}
+.solution-text p{font-size:14px;font-weight:400;color:rgba(255,255,255,.85);line-height:1.65;}
+.solution-text strong{font-weight:700;color:#fff;}
+
+/* ── HOW IT WORKS ── */
+.how-bg{background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border);}
+.steps{display:grid;grid-template-columns:1fr 48px 1fr 48px 1fr;align-items:start;gap:0;margin-top:52px;}
+.step{background:#fff;border:1px solid var(--border);border-radius:var(--rxl);padding:32px 28px;}
+.step-num{
+  width:36px;height:36px;border-radius:50%;background:var(--blue);color:#fff;
+  font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center;
+  margin-bottom:20px;font-family:'DM Mono',monospace;
+}
+.step-icon{
+  width:52px;height:52px;background:var(--blue-light);border-radius:var(--rl);
+  display:flex;align-items:center;justify-content:center;margin-bottom:18px;
+}
+.step h3{font-size:16px;font-weight:700;letter-spacing:-.3px;margin-bottom:8px;}
+.step p{font-size:13px;color:var(--text-3);line-height:1.65;}
+.step-arrow{display:flex;align-items:center;justify-content:center;padding-top:56px;}
+
+/* ── PEOPLE ── */
+.people-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:52px;}
+.pc{
+  background:#fff;border:1px solid var(--border);border-radius:var(--rxl);
+  padding:30px 24px;transition:box-shadow .2s,transform .2s;
+}
+.pc:hover{box-shadow:0 12px 40px rgba(26,86,219,.09);transform:translateY(-3px);}
+.pc-icon{
+  width:52px;height:52px;background:var(--blue-light);border-radius:var(--rl);
+  display:flex;align-items:center;justify-content:center;margin-bottom:18px;
+}
+.pc h3{font-size:15px;font-weight:700;letter-spacing:-.2px;margin-bottom:8px;}
+.pc p{font-size:13px;color:var(--text-3);line-height:1.65;}
+
+/* ── CTA ── */
+.cta-bg{background:#0c0f1a;padding:96px 64px;text-align:center;position:relative;overflow:hidden;}
+.cta-bg::before{
+  content:'';position:absolute;top:-120px;left:50%;transform:translateX(-50%);
+  width:600px;height:600px;border-radius:50%;
+  background:radial-gradient(circle,rgba(26,86,219,.18) 0%,transparent 70%);
+  pointer-events:none;
+}
+.cta-bg h2{font-size:42px;font-weight:800;color:#fff;letter-spacing:-1.2px;margin-bottom:14px;position:relative;}
+.cta-bg p{font-size:16px;color:rgba(255,255,255,.45);max-width:440px;margin:0 auto 36px;line-height:1.7;position:relative;}
+.cta-row{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;position:relative;}
+.btn-cta{
+  font-size:14px;font-weight:600;color:#fff;padding:14px 30px;
+  border-radius:100px;border:none;background:var(--blue);
+  cursor:pointer;font-family:'Sora',sans-serif;text-decoration:none;
+  display:inline-flex;align-items:center;gap:8px;
+  box-shadow:0 4px 24px rgba(26,86,219,.4);transition:background .15s;
+}
+.btn-cta:hover{background:var(--blue-hover);}
+.btn-cta-o{
+  font-size:14px;font-weight:500;color:rgba(255,255,255,.65);padding:13px 26px;
+  border-radius:100px;border:1px solid rgba(255,255,255,.15);background:transparent;
+  cursor:pointer;font-family:'Sora',sans-serif;text-decoration:none;
+  display:inline-flex;align-items:center;gap:8px;transition:border-color .15s;
+}
+.btn-cta-o:hover{border-color:rgba(255,255,255,.3);}
+
+/* ── FOOTER ── */
+footer{background:#fff;border-top:1px solid var(--border);padding:44px 64px;}
+.foot-in{max-width:1240px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;}
+.foot-logo{font-size:15px;font-weight:700;color:var(--text);letter-spacing:-.3px;}
+.foot-logo span{color:var(--blue);}
+.foot-links{display:flex;gap:28px;}
+.foot-links a{font-size:12px;color:var(--text-3);text-decoration:none;transition:color .15s;}
+.foot-links a:hover{color:var(--text);}
+.foot-copy{font-size:12px;color:var(--text-3);}
+
+/* ── RESPONSIVE ── */
+@media(max-width:1024px){
+  .hero{gap:40px;}
+  .hero h1{font-size:40px;}
+  .steps{grid-template-columns:1fr;gap:16px;}
+  .step-arrow{display:none;}
+  .people-grid{grid-template-columns:1fr 1fr;}
+}
+@media(max-width:860px){
+  nav{padding:0 24px;}
+  .nav-links{display:none;}
+  .hero{grid-template-columns:1fr;padding:56px 24px 40px;gap:40px;}
+  .hero h1{font-size:34px;letter-spacing:-1px;}
+  .brief-outer{display:none;}
+  .aud{padding:20px 24px;}
+  .section-wrap{padding:64px 24px;}
+  .prob-grid{grid-template-columns:1fr;gap:32px;}
+  .sec-h2{font-size:30px;}
+  .people-grid{grid-template-columns:1fr;}
+  .cta-bg{padding:64px 24px;}
+  .cta-bg h2{font-size:30px;}
+  footer{padding:32px 24px;}
+  .foot-in{flex-direction:column;text-align:center;}
+  .foot-links{flex-wrap:wrap;justify-content:center;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="logo">
+    <div class="logo-mark">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+        <path d="M3 8.5l3 3 7-7" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <span class="logo-text">prepl<span>.app</span></span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#">Product</a></li>
+    <li><a href="#">How it works</a></li>
+    <li><a href="#">Use cases</a></li>
+    <li><a href="#">For teams</a></li>
+    <li><a href="#">Pricing</a></li>
+  </ul>
+  <div class="nav-right">
+    <div class="lang-sw">
+      <button class="lb on" onclick="setLang('en',this)">EN</button>
+      <button class="lb" onclick="setLang('da',this)">DA</button>
+    </div>
+    <a href="#" class="btn-ghost">Log in</a>
+    <a href="#" class="btn-nav">Start preparing</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section style="background:#fff;">
+<div class="hero">
+  <div>
+    <div class="hero-pill">
+      <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+        <path d="M6 1l1.2 3.3H10L7.4 6.4l.9 3.1L6 7.8l-2.3 1.7.9-3.1L2 4.3h2.8z" fill="#1a56db"/>
+      </svg>
+      Prepare smarter. Sell better.
+    </div>
+    <h1>Go into every sales meeting with a <span class="hl">clear plan.</span></h1>
+    <p class="hero-sub">prepl.app helps sales reps, solo business owners, founders and sales leaders prepare sharper B2B meetings in minutes — with better questions, clearer angles and stronger next steps.</p>
+    <div class="hero-cta">
+      <a href="#" class="btn-primary">
+        Start preparing — it's free
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 7h8M8 4l3 3-3 3" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <a href="#" class="btn-secondary">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><rect x="1.5" y="2.5" width="11" height="9" rx="2" stroke="currentColor" stroke-width="1.3"/><path d="M5.5 5.5l3 2-3 2z" fill="currentColor"/></svg>
+        See sample brief
+      </a>
+    </div>
+    <div class="trust-row">
+      <div class="trust-item">
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M6.5 2a4.5 4.5 0 100 9 4.5 4.5 0 000-9z" stroke="#8691a6" stroke-width="1.2"/><path d="M4.5 6.5l1.5 1.5 3-3" stroke="#8691a6" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Built for B2B sales
+      </div>
+      <div class="trust-sep"></div>
+      <div class="trust-item">
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><rect x="2" y="2" width="9" height="9" rx="2" stroke="#8691a6" stroke-width="1.2"/><path d="M4.5 6.5l1.5 1.5 3-3" stroke="#8691a6" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        No credit card
+      </div>
+      <div class="trust-sep"></div>
+      <div class="trust-item">
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><circle cx="6.5" cy="6.5" r="4.5" stroke="#8691a6" stroke-width="1.2"/><path d="M6.5 4v3l1.5 1.5" stroke="#8691a6" stroke-width="1.2" stroke-linecap="round"/></svg>
+        Ready in minutes
+      </div>
+    </div>
+    <div style="margin-top:18px;display:flex;align-items:center;gap:12px;">
+      <div class="avatars">
+        <div class="av" style="background:#1a56db;">MK</div>
+        <div class="av" style="background:#7c3aed;">SR</div>
+        <div class="av" style="background:#059669;">JL</div>
+        <div class="av" style="background:#dc4f26;">AN</div>
+      </div>
+      <div class="stars">
+        <svg class="star-ic" viewBox="0 0 12 12"><path d="M6 1l1.2 3.3H10L7.4 6.4l.9 3.1L6 7.8l-2.3 1.7.9-3.1L2 4.3h2.8z" fill="#f59e0b"/></svg>
+        <svg class="star-ic" viewBox="0 0 12 12"><path d="M6 1l1.2 3.3H10L7.4 6.4l.9 3.1L6 7.8l-2.3 1.7.9-3.1L2 4.3h2.8z" fill="#f59e0b"/></svg>
+        <svg class="star-ic" viewBox="0 0 12 12"><path d="M6 1l1.2 3.3H10L7.4 6.4l.9 3.1L6 7.8l-2.3 1.7.9-3.1L2 4.3h2.8z" fill="#f59e0b"/></svg>
+        <svg class="star-ic" viewBox="0 0 12 12"><path d="M6 1l1.2 3.3H10L7.4 6.4l.9 3.1L6 7.8l-2.3 1.7.9-3.1L2 4.3h2.8z" fill="#f59e0b"/></svg>
+        <svg class="star-ic" viewBox="0 0 12 12"><path d="M6 1l1.2 3.3H10L7.4 6.4l.9 3.1L6 7.8l-2.3 1.7.9-3.1L2 4.3h2.8z" fill="#f59e0b"/></svg>
+      </div>
+      <span style="font-size:12px;color:var(--text-3);">Trusted by 400+ sales professionals</span>
+    </div>
+  </div>
+
+  <!-- BRIEF CARD -->
+  <div class="brief-outer">
+    <div class="brief-card">
+      <div class="bc-head">
+        <div class="bc-icon-wrap">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+            <rect x="3" y="2" width="12" height="14" rx="2" stroke="#1a56db" stroke-width="1.5"/>
+            <path d="M6 6h6M6 9h6M6 12h4" stroke="#1a56db" stroke-width="1.3" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div>
+          <div class="bc-title">Meeting brief</div>
+          <div class="bc-sub">Acme Inc. — Growth &amp; Scaling</div>
+        </div>
+        <div class="bc-dots"><div class="d"></div><div class="d"></div><div class="d a"></div></div>
+      </div>
+      <div class="bc-3col">
+        <div class="bcc">
+          <h5>Meeting objective</h5>
+          <p>Understand Acme's needs and position our solution for scaling sales ops.</p>
+        </div>
+        <div class="bcc">
+          <h5>Customer insight</h5>
+          <div class="badge badge-blue">HOT</div>
+          <p>Growing fast but struggling with process alignment across regions.</p>
+        </div>
+        <div class="bcc">
+          <h5>Recommended angle</h5>
+          <p>Lead with ROI from automation — then address scaling bottlenecks.</p>
+        </div>
+      </div>
+      <hr class="bc-div"/>
+      <div class="bc-2col">
+        <div class="bcs">
+          <h5>Key questions</h5>
+          <div class="chk"><div class="chk-dot b"><svg width="8" height="8" viewBox="0 0 8 8" fill="none"><path d="M1.5 4l2 2 3-3" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span>How is your team managing leads?</span></div>
+          <div class="chk"><div class="chk-dot b"><svg width="8" height="8" viewBox="0 0 8 8" fill="none"><path d="M1.5 4l2 2 3-3" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span>What are your biggest bottlenecks?</span></div>
+          <div class="chk"><div class="chk-dot b"><svg width="8" height="8" viewBox="0 0 8 8" fill="none"><path d="M1.5 4l2 2 3-3" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span>What's the impact on revenue?</span></div>
+        </div>
+        <div class="bcs">
+          <h5>Next step plan</h5>
+          <div class="chk"><div class="chk-dot g"><svg width="8" height="8" viewBox="0 0 8 8" fill="none"><path d="M1.5 4l2 2 3-3" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span>Propose tailored demo</span></div>
+          <div class="chk"><div class="chk-dot g"><svg width="8" height="8" viewBox="0 0 8 8" fill="none"><path d="M1.5 4l2 2 3-3" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span>Share relevant case study</span></div>
+          <div class="chk"><div class="chk-dot g"><svg width="8" height="8" viewBox="0 0 8 8" fill="none"><path d="M1.5 4l2 2 3-3" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span>Confirm stakeholders</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- AUDIENCE BAR -->
+<div class="aud">
+  <div class="aud-label">Prepare for meetings with confidence</div>
+  <div class="aud-tabs">
+    <div class="at on" onclick="tab(this)">
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><rect x="2" y="3" width="10" height="8" rx="1.5" stroke="currentColor" stroke-width="1.3"/><path d="M5 3V2.5a2 2 0 014 0V3" stroke="currentColor" stroke-width="1.3"/></svg>
+      Sales reps
+    </div>
+    <div class="at" onclick="tab(this)">
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="5" r="2.5" stroke="currentColor" stroke-width="1.3"/><path d="M2.5 12c0-2.5 2-4 4.5-4s4.5 1.5 4.5 4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+      Solo business owners
+    </div>
+    <div class="at" onclick="tab(this)">
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 2l1 3h3l-2.5 1.8.9 3L7 8.2l-2.4 1.6.9-3L3 5h3z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg>
+      Founders &amp; CEOs
+    </div>
+    <div class="at" onclick="tab(this)">
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 10V7.5M5 10V5M8 10V7M11 10V3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+      Sales managers
+    </div>
+    <div class="at" onclick="tab(this)">
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="5" stroke="currentColor" stroke-width="1.3"/><path d="M7 4v3l2 2" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+      Sales directors
+    </div>
+  </div>
+</div>
+
+<!-- PROBLEM -->
+<section>
+<div class="section-wrap">
+  <div class="prob-grid">
+    <div>
+      <div class="eyebrow">The problem</div>
+      <h2 class="sec-h2">Too many sales meetings start without a real plan.</h2>
+      <div class="prob-bullets">
+        <div class="pb">
+          <div class="pb-dot"><svg width="11" height="11" viewBox="0 0 11 11" fill="none"><path d="M2 5.5l2.5 2.5 5-5" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          You glance at the website.
+        </div>
+        <div class="pb">
+          <div class="pb-dot"><svg width="11" height="11" viewBox="0 0 11 11" fill="none"><path d="M2 5.5l2.5 2.5 5-5" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          Maybe check LinkedIn.
+        </div>
+        <div class="pb">
+          <div class="pb-dot"><svg width="11" height="11" viewBox="0 0 11 11" fill="none"><path d="M2 5.5l2.5 2.5 5-5" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          But you still walk in unprepared.
+        </div>
+      </div>
+    </div>
+    <div class="pains">
+      <div class="pain">
+        <div class="pain-ic">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="7.5" stroke="#8691a6" stroke-width="1.5"/><path d="M10 7v3.5M10 13h.01" stroke="#8691a6" stroke-width="1.6" stroke-linecap="round"/></svg>
+        </div>
+        <div class="pain-tx">Weak questions</div>
+      </div>
+      <div class="pain">
+        <div class="pain-ic">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M3.5 5.5h13M3.5 10h9M3.5 14.5h6" stroke="#8691a6" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </div>
+        <div class="pain-tx">Vague conversations</div>
+      </div>
+      <div class="pain">
+        <div class="pain-ic">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M4 14l4-4 3 3 5-6" stroke="#8691a6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="pain-tx">Missed opportunities</div>
+      </div>
+      <div class="pain">
+        <div class="pain-ic">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M10 4v6l4 2" stroke="#8691a6" stroke-width="1.5" stroke-linecap="round"/><circle cx="10" cy="10" r="7" stroke="#8691a6" stroke-width="1.5"/></svg>
+        </div>
+        <div class="pain-tx">Unclear next steps</div>
+      </div>
+      <div class="solution">
+        <div class="solution-ic">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M4 9l3.5 3.5 6.5-7" stroke="rgba(255,255,255,.9)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="solution-text">
+          <p><strong>prepl.app gives you a clear, structured brief</strong> — in minutes.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- HOW IT WORKS -->
+<div class="how-bg">
+<div class="section-wrap">
+  <div class="center">
+    <div class="eyebrow">How it works</div>
+    <h2 class="sec-h2">Three steps to a better meeting</h2>
+    <p class="sec-sub">From calendar invite to confident brief in under two minutes.</p>
+  </div>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">01</div>
+      <div class="step-icon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+          <rect x="3" y="4" width="18" height="16" rx="2.5" stroke="#1a56db" stroke-width="1.6"/>
+          <path d="M8 2v4M16 2v4M3 9h18" stroke="#1a56db" stroke-width="1.6" stroke-linecap="round"/>
+          <path d="M8 13h8M8 17h5" stroke="#1a56db" stroke-width="1.4" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <h3>Add your meeting details</h3>
+      <p>Company, contact, website, LinkedIn &amp; your goal for the meeting.</p>
+    </div>
+    <div class="step-arrow">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M14 7l5 5-5 5" stroke="#1a56db" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+    <div class="step">
+      <div class="step-num">02</div>
+      <div class="step-icon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+          <path d="M13 3L4 14h7l-1 7 9-11h-7z" stroke="#1a56db" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <h3>Let prepl build your brief</h3>
+      <p>AI analyses the customer, context and meeting type to build a tailored plan.</p>
+    </div>
+    <div class="step-arrow">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M14 7l5 5-5 5" stroke="#1a56db" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+    <div class="step">
+      <div class="step-num">03</div>
+      <div class="step-icon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+          <circle cx="12" cy="12" r="9" stroke="#1a56db" stroke-width="1.6"/>
+          <path d="M8 12l2.5 2.5L16 9" stroke="#1a56db" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <h3>Walk in with a plan</h3>
+      <p>Get objectives, insights, questions and next steps — all ready to use.</p>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- BUILT FOR PEOPLE WHO SELL -->
+<section>
+<div class="section-wrap">
+  <div class="center">
+    <div class="eyebrow">Who it's for</div>
+    <h2 class="sec-h2">Built for people who sell</h2>
+    <p class="sec-sub">Whether you're a solo founder or leading a team of 50, prepl.app fits your workflow.</p>
+  </div>
+  <div class="people-grid">
+    <div class="pc">
+      <div class="pc-icon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+          <circle cx="12" cy="8" r="3.5" stroke="#1a56db" stroke-width="1.6"/>
+          <path d="M5 20c0-3.9 3.1-7 7-7s7 3.1 7 7" stroke="#1a56db" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <h3>Solo business owners</h3>
+      <p>Win more meetings with better structure and prep — without a sales team.</p>
+    </div>
+    <div class="pc">
+      <div class="pc-icon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+          <rect x="3" y="7" width="18" height="13" rx="2" stroke="#1a56db" stroke-width="1.6"/>
+          <path d="M8 7V5a4 4 0 018 0v2" stroke="#1a56db" stroke-width="1.6" stroke-linecap="round"/>
+          <path d="M9 13h6M9 17h4" stroke="#1a56db" stroke-width="1.4" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <h3>Sales reps</h3>
+      <p>Ask better questions, handle objections with confidence, close more deals.</p>
+    </div>
+    <div class="pc">
+      <div class="pc-icon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+          <path d="M12 3l2 5.5h5.5l-4.5 3.3 1.7 5.5L12 14l-4.7 3.3 1.7-5.5L4.5 8.5H10z" stroke="#1a56db" stroke-width="1.5" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <h3>Founders &amp; owner leaders</h3>
+      <p>Every customer meeting counts when sales depend on you — be ready every time.</p>
+    </div>
+    <div class="pc">
+      <div class="pc-icon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+          <path d="M3 18V13M8 18V8M13 18V11M18 18V4" stroke="#1a56db" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <h3>Sales managers &amp; directors</h3>
+      <p>Set a consistent meeting preparation standard across your entire team.</p>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- CTA BANNER -->
+<div class="cta-bg">
+  <h2>Start preparing smarter today</h2>
+  <p>Join sales professionals who never walk into a meeting unprepared.</p>
+  <div class="cta-row">
+    <a href="#" class="btn-cta">
+      Start preparing — it's free
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 7h8M8 4l3 3-3 3" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+    <a href="#" class="btn-cta-o">See sample brief</a>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-in">
+    <div class="foot-logo">prepl<span>.app</span></div>
+    <div class="foot-links">
+      <a href="#">Product</a><a href="#">How it works</a><a href="#">Pricing</a>
+      <a href="#">Privacy</a><a href="#">Terms</a><a href="#">Contact</a>
+    </div>
+    <p class="foot-copy">© 2025 prepl.app · Prepare smarter. Sell better.</p>
+  </div>
+</footer>
+
+<script>
+const content={
+  en:{badge:'Prepare smarter. Sell better.',h1:'Go into every sales meeting with a <span class="hl">clear plan.</span>',sub:'prepl.app helps sales reps, solo business owners, founders and sales leaders prepare sharper B2B meetings in minutes — with better questions, clearer angles and stronger next steps.',prob:'The problem',probh2:'Too many sales meetings start without a real plan.',how:'How it works',howh2:'Three steps to a better meeting',whoh2:'Built for people who sell',ctah2:'Start preparing smarter today',ctap:'Join sales professionals who never walk into a meeting unprepared.'},
+  da:{badge:'Forbered dig klogere. Sælg bedre.',h1:'Gå ind til hvert salgsmøde med en <span class="hl">klar plan.</span>',sub:'prepl.app hjælper salgsreps, selvstændige ejere, grundlæggere og salgsledere med at forberede skarpere B2B-møder på få minutter.',prob:'Problemet',probh2:'For mange salgsmøder starter uden en rigtig plan.',how:'Sådan virker det',howh2:'Tre trin til et bedre møde',whoh2:'Bygget til dem der sælger',ctah2:'Begynd at forberede dig smartere i dag',ctap:'Slut dig til sælgere der aldrig møder uforberedt op.'}
+};
+function setLang(lang,btn){
+  document.querySelectorAll('.lb').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  const c=content[lang];
+  document.querySelector('.hero-pill').innerHTML=`<svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M6 1l1.2 3.3H10L7.4 6.4l.9 3.1L6 7.8l-2.3 1.7.9-3.1L2 4.3h2.8z" fill="#1a56db"/></svg> ${c.badge}`;
+  document.querySelector('.hero h1').innerHTML=c.h1;
+  document.querySelector('.hero-sub').textContent=c.sub;
+  document.querySelectorAll('.eyebrow')[0].textContent=c.prob;
+  document.querySelector('.prob-grid .sec-h2').textContent=c.probh2;
+  document.querySelectorAll('.eyebrow')[1].textContent=c.how;
+  document.querySelectorAll('.sec-h2')[1].textContent=c.howh2;
+  document.querySelectorAll('.sec-h2')[2].textContent=c.whoh2;
+  document.querySelector('.cta-bg h2').textContent=c.ctah2;
+  document.querySelector('.cta-bg p').textContent=c.ctap;
+}
+function tab(el){document.querySelectorAll('.at').forEach(t=>t.classList.remove('on'));el.classList.add('on');}
+</script>
+</body>
+</html>
